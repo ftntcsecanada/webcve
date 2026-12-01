@@ -4,7 +4,6 @@ import Icon from "./Icon.vue";
 import CveBrief from "./CveBrief.vue";
 import ImpactBadge from "./ImpactBadge.vue";
 import ImpactCard from "./ImpactCard.vue";
-import SigLabPanel from "./SigLabPanel.vue";
 import { state, fetchCve, fetchRelated, addUnique } from "../lib/store.js";
 import {
   SEVERITY_LABEL,
@@ -268,7 +267,6 @@ const riskLabel = ["", "low", "med", "high"];
         </section>
         <ImpactCard v-if="cve.aiImpact" :assessment="cve.aiImpact" />
 
-        <SigLabPanel :cve="cve" />
 
         <!-- Risk signals -->
         <section class="signals">
