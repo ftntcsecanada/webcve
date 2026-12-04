@@ -80,7 +80,7 @@ that was published or added to KEV inside the window gets a rating of `severe`, 
    and the product's and vendor's CVE and KEV counts in our own corpus as a reach
    signal. The model is never asked about Fortinet products; the delivery class
    maps to FortiGate IPS, FortiWeb, AV/FortiMail/FortiSandbox or FortiEDR in code.
-2. **Deep analysis** (`flgpu-openai/qwen3.8-27b-openai`, chat completions): the
+2. **Deep analysis** (`vllm/qwen4-35b-a3b-local`, chat completions): the
    standouts get a reasoned assessment (rating, summary, drivers, exposure, what
    to watch for, and which Fortinet controls could cover it and what a signature
    would key on) that replaces the triage result. Standouts are CVEs that are
@@ -102,7 +102,7 @@ Progress and errors show on the Data sources page.
 ```sh
 BIFROST_URL=http://10.160.20.209:8080          # internal gateway; the public edge returns 403 from this host
 BIFROST_API_KEY=...                            # needs the kev and flgpu-openai providers
-WEBCVE_AI_MODEL=flgpu-openai/qwen3.8-27b-openai  # deep-analysis model (default)
+WEBCVE_AI_MODEL=vllm/qwen4-35b-a3b-local  # deep-analysis model (default)
 WEBCVE_AI_TRIAGE_MODEL=kev-8b                  # default; "off" sends every candidate to deep analysis
 WEBCVE_AI_ESCALATE_AT=0.7                      # triage P(widespread)+P(ubiquitous) needed for deep analysis
 WEBCVE_AI_MIN_SCORE=9.0                        # lowest CVSS that can get a deep analysis (KEV/exploited/Fortinet exempt)

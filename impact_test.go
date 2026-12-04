@@ -270,7 +270,7 @@ func fakeGateway(t *testing.T, steps ...func(w http.ResponseWriter, body map[str
 func chatReply(content, finish string) func(http.ResponseWriter, map[string]any) {
 	return func(w http.ResponseWriter, _ map[string]any) {
 		json.NewEncoder(w).Encode(map[string]any{
-			"model":   "flgpu-openai/qwen3.8-27b-openai",
+			"model":   "vllm/qwen4-35b-a3b-local",
 			"choices": []any{map[string]any{"finish_reason": finish, "message": map[string]any{"role": "assistant", "content": content}}},
 		})
 	}
@@ -288,7 +288,7 @@ func TestBifrostAssess(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if res.Rating != "severe" || res.Model != "flgpu-openai/qwen3.8-27b-openai" || res.Signals == "" || *calls != 1 {
+	if res.Rating != "severe" || res.Model != "vllm/qwen4-35b-a3b-local" || res.Signals == "" || *calls != 1 {
 		t.Errorf("got %+v after %d calls", res, *calls)
 	}
 	if sent["model"] != impactDefaultModel {

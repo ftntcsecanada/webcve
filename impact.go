@@ -31,7 +31,7 @@ import (
 //
 //	BIFROST_URL, BIFROST_API_KEY  gateway base URL and key; setting both enables assessments
 //	WEBCVE_AI_ASSESSMENTS=0       turns them off even when configured
-//	WEBCVE_AI_MODEL               deep-analysis model, default flgpu-openai/qwen3.8-27b-openai
+//	WEBCVE_AI_MODEL               deep-analysis model, default vllm/qwen4-35b-a3b-local
 //	WEBCVE_AI_TRIAGE_MODEL        triage model, default kev-8b; "off" sends every candidate to deep analysis
 //	WEBCVE_AI_ESCALATE_AT         triage P(widespread)+P(ubiquitous) that, with a coverable delivery, triggers deep analysis (default 0.7)
 //	WEBCVE_AI_MIN_SCORE           lowest CVSS that can get a deep analysis (default 9.0); KEV, actively
@@ -44,7 +44,7 @@ import (
 const (
 	ImpactPath = DataDir + "/ai-impact.json"
 
-	impactDefaultModel = "flgpu-openai/qwen3.8-27b-openai"
+	impactDefaultModel = "vllm/qwen4-35b-a3b-local"
 	triageWorkers      = 4
 	// A changed signal only triggers a new assessment once the last one is this old
 	impactMinReassess = 24 * time.Hour
